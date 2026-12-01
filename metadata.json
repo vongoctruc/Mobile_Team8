@@ -1,0 +1,6 @@
+{
+  "name": "Zenni Optical Mobile",
+  "description": "Interactive mobile eyewear shopping app with live Virtual Try-On, prescription lens configurator, and frame fit diagrams.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
