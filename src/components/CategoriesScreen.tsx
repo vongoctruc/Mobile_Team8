@@ -15,27 +15,34 @@ interface CategoriesScreenProps {
 }
 
 type LeftMenuSection =
-  | 'Shop For'
-  | 'Gender'
-  | 'Featured Collection'
-  | 'Shape'
-  | 'Color'
-  | 'Signature Series';
+  | 'Nổi bật'
+  | 'Bộ sưu tập'
+  | 'Dáng kính'
+  | 'Chất liệu & Màu'
+  | 'Giới tính'
+  | 'Công nghệ tròng';
 
-const TOP_CATEGORIES: FrameCategory[] = ['Eyeglasses', 'Sunglasses', 'Lenses', 'Sports'];
+const TOP_CATEGORIES: { id: FrameCategory; label: string }[] = [
+  { id: 'Eyeglasses', label: 'Kính Cận' },
+  { id: 'Sunglasses', label: 'Kính Râm' },
+  { id: 'Lenses', label: 'Không Viền / Tròng' },
+  { id: 'Sports', label: 'Hybrid / Active' },
+];
 
 const LEFT_MENU_SECTIONS: LeftMenuSection[] = [
-  'Shop For',
-  'Gender',
-  'Featured Collection',
-  'Shape',
-  'Color',
-  'Signature Series',
+  'Nổi bật',
+  'Bộ sưu tập',
+  'Dáng kính',
+  'Chất liệu & Màu',
+  'Giới tính',
+  'Công nghệ tròng',
 ];
 
 export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({ frames, onOpenCatalog }) => {
   const [topCategory, setTopCategory] = useState<FrameCategory>('Eyeglasses');
-  const [activeMenu, setActiveMenu] = useState<LeftMenuSection>('Shop For');
+  const [activeMenu, setActiveMenu] = useState<LeftMenuSection>('Nổi bật');
+
+  const topCatLabel = TOP_CATEGORIES.find((c) => c.id === topCategory)?.label || topCategory;
 
   const getGridItems = (): {
     id: string;
@@ -46,167 +53,159 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({ frames, onOp
     swatchHex?: string;
     filter: CatalogFilter;
   }[] => {
-    const prefix = topCategory === 'Eyeglasses' ? '' : `${topCategory} · `;
     switch (activeMenu) {
-      case 'Shop For':
+      case 'Nổi bật':
         return [
           {
             id: 'best-sellers',
-            label: 'Best Sellers',
-            sublabel: 'Top customer picks',
-            sampleFrame: frames[0],
-            filter: { title: `${prefix}Best Sellers`, category: topCategory, collection: 'Best Sellers' },
+            label: 'Signature Picks',
+            sublabel: 'Thiết kế biểu tượng',
+            sampleFrame: frames.find((f) => f.id === 'the-cut-01') || frames[0],
+            filter: { title: `${topCatLabel} · Signature`, category: topCategory, collection: 'Best Sellers' },
           },
           {
             id: 'new-arrivals',
             label: 'New Arrivals',
-            sublabel: 'Just dropped',
-            sampleFrame: frames[2],
-            filter: { title: `${prefix}New Arrivals`, category: topCategory, collection: 'New Arrivals' },
+            sublabel: 'Ra mắt mới nhất',
+            sampleFrame: frames.find((f) => f.id === 'the-car-01-sun') || frames[0],
+            filter: { title: `${topCatLabel} · Mới ra mắt`, category: topCategory, collection: 'New Arrivals' },
           },
           {
-            id: 'under-20',
-            label: 'Under $20',
-            sublabel: 'Value essentials',
-            sampleFrame: frames[3],
-            filter: { title: `${prefix}Under $20`, category: topCategory, maxPrice: 20 },
+            id: 'under-25m',
+            label: 'Dưới 2.500.000₫',
+            sublabel: 'Acetate & Titanium',
+            sampleFrame: frames.find((f) => f.id === 'the-layer-ac-01') || frames[0],
+            filter: { title: `${topCatLabel} dưới 2.500.000₫`, category: topCategory, maxPrice: 2500000 },
           },
           {
             id: 'sale',
-            label: 'On Sale',
-            sublabel: 'Limited savings',
-            sampleFrame: frames[7],
-            filter: { title: `${prefix}Sale`, category: topCategory, onSale: true },
+            label: 'Ưu đãi đặc biệt',
+            sublabel: 'Số lượng giới hạn',
+            sampleFrame: frames.find((f) => f.id === 'rimless-01') || frames[0],
+            filter: { title: `${topCatLabel} · Ưu đãi`, category: topCategory, onSale: true },
           },
         ];
 
-      case 'Gender':
+      case 'Bộ sưu tập':
         return [
           {
-            id: 'women',
-            label: 'Women',
-            sublabel: 'Curated silhouettes',
-            image: GENERATED_ASSETS.modelSquareFace,
-            filter: { title: `Women's ${topCategory}`, category: topCategory, gender: 'Women' },
+            id: 'the-car',
+            label: 'THE CAR',
+            sublabel: 'Khí động học & Crystal',
+            sampleFrame: frames.find((f) => f.id === 'the-car-02') || frames[0],
+            filter: { title: 'Dòng THE CAR', collection: 'The Car' },
           },
           {
-            id: 'men',
-            label: 'Men',
-            sublabel: 'Tailored fit',
-            image: GENERATED_ASSETS.modelMan,
-            filter: { title: `Men's ${topCategory}`, category: topCategory, gender: 'Men' },
+            id: 'the-cut',
+            label: 'THE CUT',
+            sublabel: 'Lát cắt Acetate sắc nét',
+            sampleFrame: frames.find((f) => f.id === 'the-cut-01') || frames[0],
+            filter: { title: 'Dòng THE CUT', collection: 'The Cut' },
           },
           {
-            id: 'kids',
-            label: 'Kids',
-            sublabel: 'Flex & durable',
-            sampleFrame: frames.find((f) => f.id === 'junior-flex-2041118') || frames[0],
-            filter: { title: `Kids' ${topCategory}`, gender: 'Kids' },
+            id: 'the-layer',
+            label: 'THE LAYER',
+            sublabel: 'Cấu trúc xếp lớp thanh thoát',
+            sampleFrame: frames.find((f) => f.id === 'the-layer-01') || frames[0],
+            filter: { title: 'Dòng THE LAYER', collection: 'The Layer' },
           },
           {
-            id: 'unisex',
-            label: 'Unisex',
-            sublabel: 'Universal fit',
-            image: GENERATED_ASSETS.modelWomanBob,
-            filter: { title: `Unisex ${topCategory}`, category: topCategory, gender: 'Unisex' },
+            id: 'titanium-series',
+            label: 'TITANIUM SERIES',
+            sublabel: 'Beta-Titanium Nhật Bản',
+            sampleFrame: frames.find((f) => f.id === 'the-cut-ti-01') || frames[0],
+            filter: { title: 'TITANIUM SERIES', collection: 'Titanium Series' },
           },
         ];
 
-      case 'Featured Collection':
-        return [
-          {
-            id: 'winter-palette',
-            label: 'Winter Palette',
-            sublabel: 'Rich tones & crystal',
-            image: GENERATED_ASSETS.collectionFlatlay,
-            filter: { title: 'Winter Palette', collection: 'Winter Palette' },
-          },
-          {
-            id: 'featherlite',
-            label: 'Featherlite™',
-            sublabel: 'Under 12g frames',
-            sampleFrame: frames.find((f) => f.id === 'featherlite-7819212') || frames[4],
-            filter: { title: 'Featherlite™ Collection', collection: 'Featherlite™' },
-          },
-          {
-            id: 'ecobloomz',
-            label: 'EcoBloomz',
-            sublabel: 'Plant bio-acetate',
-            sampleFrame: frames.find((f) => f.id === 'ecobloomz-4453225') || frames[1],
-            filter: { title: 'EcoBloomz Bio-Acetate', collection: 'EcoBloomz' },
-          },
-          {
-            id: 'eyeqlenz',
-            label: 'EyeQLenz™',
-            sublabel: '4-in-1 lens tech',
-            sampleFrame: frames.find((f) => f.id === 'lumina-eyeqlenz-4460129') || frames[0],
-            filter: { title: 'EyeQLenz™ Collection', lifeUse: 'EyeQLenz™' },
-          },
-        ];
-
-      case 'Shape': {
-        const shapes: { shape: FrameShape; sampleIdx: number }[] = [
-          { shape: 'Square', sampleIdx: 0 },
-          { shape: 'Rectangle', sampleIdx: 4 },
-          { shape: 'Round', sampleIdx: 7 },
-          { shape: 'Cat-Eye', sampleIdx: 6 },
-          { shape: 'Oval', sampleIdx: 2 },
-          { shape: 'Aviator', sampleIdx: 5 },
+      case 'Dáng kính': {
+        const shapes: { shape: FrameShape; sampleId: string }[] = [
+          { shape: 'Square', sampleId: 'the-cut-ti-01' },
+          { shape: 'Rectangle', sampleId: 'the-cut-01' },
+          { shape: 'Round', sampleId: 'rimless-01' },
+          { shape: 'Cat-Eye', sampleId: 'the-car-01-sun' },
+          { shape: 'Oval', sampleId: 'the-layer-01' },
+          { shape: 'Aviator', sampleId: 'the-car-02-sun' },
         ];
         return shapes.map((s) => ({
           id: s.shape,
           label: s.shape,
-          sampleFrame: frames[s.sampleIdx] || frames[0],
-          filter: { title: `${s.shape} ${topCategory}`, shape: s.shape },
+          sampleFrame: frames.find((f) => f.id === s.sampleId) || frames[0],
+          filter: { title: `Dáng ${s.shape}`, shape: s.shape },
         }));
       }
 
-      case 'Color': {
+      case 'Chất liệu & Màu': {
         const swatches = [
-          { name: 'Tortoise', hex: '#7A421D' },
-          { name: 'Black', hex: '#14171A' },
-          { name: 'Clear', hex: '#DCE3E8' },
-          { name: 'Teal', hex: '#256D7B' },
-          { name: 'Pink', hex: '#D48C92' },
-          { name: 'Gold', hex: '#C5A059' },
+          { name: 'Black', label: 'Piano Black', hex: '#1A1A1A' },
+          { name: 'Clear', label: 'Crystal & Smoke', hex: '#DCE0E5' },
+          { name: 'Silver', label: 'Brushed Titanium', hex: '#B9BDC2' },
+          { name: 'Olive', label: 'Olive Trầm', hex: '#3F4A3C' },
+          { name: 'Amber', label: 'Hổ Phách Amber', hex: '#9A7B56' },
+          { name: 'Tortoise', label: 'Đồi Mồi Havana', hex: '#5C3419' },
         ];
         return swatches.map((sw) => ({
           id: sw.name,
-          label: sw.name,
+          label: sw.label,
           swatchHex: sw.hex,
-          filter: { title: `${sw.name} Frames`, colorFamily: sw.name },
+          filter: { title: `Màu ${sw.label}`, colorFamily: sw.name },
         }));
       }
 
-      case 'Signature Series':
+      case 'Giới tính':
+        return [
+          {
+            id: 'unisex',
+            label: 'Unisex',
+            sublabel: 'Tỷ lệ trung tính',
+            image: GENERATED_ASSETS.lookbookUnisex,
+            filter: { title: 'Thiết kế Unisex', category: topCategory, gender: 'Unisex' },
+          },
+          {
+            id: 'women',
+            label: 'Nữ (Women)',
+            sublabel: 'Thanh mảnh & tinh tế',
+            image: GENERATED_ASSETS.lookbookWomen,
+            filter: { title: 'Kính Nữ SEESON', category: topCategory, gender: 'Women' },
+          },
+          {
+            id: 'men',
+            label: 'Nam (Men)',
+            sublabel: 'Kiến trúc sắc cạnh',
+            image: GENERATED_ASSETS.lookbookMen,
+            filter: { title: 'Kính Nam SEESON', category: topCategory, gender: 'Men' },
+          },
+        ];
+
+      case 'Công nghệ tròng':
         return [
           {
             id: 'blueshield',
             label: 'BlueShield™',
-            sublabel: 'Digital screen relief',
-            sampleFrame: frames.find((f) => f.id === 'blokz-horizon-1912521') || frames[0],
-            filter: { title: 'BlueShield™ Blue Light', lifeUse: 'Blue Light' },
+            sublabel: 'Chống ánh sáng xanh',
+            sampleFrame: frames.find((f) => f.id === 'the-cut-01') || frames[0],
+            filter: { title: 'Tròng lọc ánh sáng xanh', lifeUse: 'Blue Light' },
           },
           {
             id: 'transitions',
             label: 'Transitions® Gen S™',
-            sublabel: 'Indoor to sun',
-            sampleFrame: frames[5],
-            filter: { title: 'Transitions® Frames', lifeUse: 'Transitions®' },
+            sublabel: 'Đổi màu thông minh',
+            sampleFrame: frames.find((f) => f.id === 'the-car-02') || frames[0],
+            filter: { title: 'Tròng đổi màu Transitions®', lifeUse: 'Transitions®' },
           },
           {
-            id: 'sports-pro',
-            label: 'Active Sports',
-            sublabel: 'Impact resistant',
-            sampleFrame: frames.find((f) => f.id === 'aeroshield-sport-7088116') || frames[0],
-            filter: { title: 'Sports Eyewear', lifeUse: 'Sports' },
+            id: 'eyeqlenz',
+            label: 'EyeQLenz™',
+            sublabel: 'Bảo vệ 4 lớp UV & IR',
+            sampleFrame: frames.find((f) => f.id === 'rimless-01') || frames[0],
+            filter: { title: 'Tròng EyeQLenz™', lifeUse: 'EyeQLenz™' },
           },
           {
-            id: 'trending-verse',
-            label: 'Trending Now',
-            sublabel: 'Community favorites',
+            id: 'trending',
+            label: 'LOOKBOOK 2026',
+            sublabel: 'Mẫu được yêu thích',
             image: GENERATED_ASSETS.heroCampaign,
-            filter: { title: 'Trending Frames', trendingOnly: true },
+            filter: { title: 'Lookbook SEESON 2026', trendingOnly: true },
           },
         ];
     }
@@ -215,37 +214,36 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({ frames, onOp
   const gridItems = getGridItems();
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 bg-white">
-      {/* Header + Top Category Filter Row */}
-      <div className="px-4 pt-3 pb-2.5 border-b border-slate-200 shrink-0">
-        <h1 className="font-display text-[18px] font-extrabold text-[#111827] mb-2.5">
-          Categories
+    <div className="flex-1 flex flex-col min-h-0 bg-[#F8F7F4]">
+      <div className="bg-white border-b border-[#E5E4E0] px-3.5 pt-3 pb-2.5 shrink-0">
+        <h1 className="font-display text-[15px] font-semibold tracking-[0.08em] uppercase text-[#1A1A1A] mb-2.5">
+          Danh mục sản phẩm
         </h1>
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           {TOP_CATEGORIES.map((cat) => {
-            const active = topCategory === cat;
+            const active = topCategory === cat.id;
             return (
               <button
-                key={cat}
+                key={cat.id}
                 type="button"
-                onClick={() => setTopCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-[12px] font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                onClick={() => setTopCategory(cat.id)}
+                className={`px-3 py-1 rounded-[2px] text-[10.5px] font-semibold tracking-[0.06em] uppercase border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
-                    ? 'bg-[#FACC15] text-[#111827]'
-                    : 'bg-[#F6F7F9] text-[#111827] hover:bg-slate-200'
+                    ? 'bg-[#1A1A1A] text-[#F8F7F4] border-[#1A1A1A]'
+                    : 'bg-[#F8F7F4] text-[#6B6860] border-[#E5E4E0]'
                 }`}
               >
-                {cat}
+                {cat.label}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* 2-Column Split: Left Sidebar Menu + Right Visual Grid */}
-      <div className="flex-1 min-h-0 flex">
-        {/* Left Vertical Menu */}
-        <aside className="w-[122px] shrink-0 bg-[#F6F7F9] border-r border-slate-200 overflow-y-auto no-scrollbar">
+      {/* Mobile Split Architecture */}
+      <div className="flex-1 min-h-0 flex bg-white">
+        {/* Left Sidebar Menu */}
+        <aside className="w-[106px] shrink-0 bg-[#F8F7F4] border-r border-[#E5E4E0] overflow-y-auto no-scrollbar">
           {LEFT_MENU_SECTIONS.map((sec) => {
             const isActive = activeMenu === sec;
             return (
@@ -253,14 +251,14 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({ frames, onOp
                 key={sec}
                 type="button"
                 onClick={() => setActiveMenu(sec)}
-                className={`w-full text-left px-3 py-3.5 text-[12px] leading-snug transition-colors border-b border-slate-200/70 relative cursor-pointer ${
+                className={`w-full text-left px-3 py-3 text-[11px] leading-snug transition-colors border-b border-[#E5E4E0] relative cursor-pointer ${
                   isActive
-                    ? 'bg-white font-extrabold text-[#B45309]'
-                    : 'font-medium text-slate-600 hover:text-[#111827]'
+                    ? 'bg-white font-semibold text-[#1A1A1A]'
+                    : 'font-medium text-[#6B6860]'
                 }`}
               >
                 {isActive && (
-                  <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#EAB308]" />
+                  <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#1A1A1A]" />
                 )}
                 {sec}
               </button>
@@ -268,61 +266,63 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({ frames, onOp
           })}
         </aside>
 
-        {/* Right Dynamic Visual Grid */}
-        <main className="flex-1 overflow-y-auto no-scrollbar p-3.5">
+        {/* Right 2-Col Visual Grid */}
+        <main className="flex-1 overflow-y-auto no-scrollbar p-3">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="font-display text-[13.5px] font-extrabold text-[#111827]">
+            <h2 className="font-display text-[12px] font-semibold tracking-[0.08em] uppercase text-[#1A1A1A]">
               {activeMenu}
             </h2>
             <button
               type="button"
               onClick={() =>
                 onOpenCatalog({
-                  title: `All ${topCategory}`,
+                  title: `Tất cả ${topCatLabel}`,
                   category: topCategory,
                 })
               }
-              className="text-[11px] font-bold text-[#B45309] flex items-center gap-0.5 cursor-pointer"
+              className="text-[10.5px] font-semibold tracking-[0.04em] uppercase text-[#1A1A1A] flex items-center gap-0.5 cursor-pointer"
             >
-              Shop all <ChevronRight className="w-3.5 h-3.5" />
+              Tất cả <ChevronRight className="w-3 h-3" />
             </button>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-2 gap-2.5 items-stretch">
             {gridItems.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => onOpenCatalog(item.filter)}
-                className="bg-[#F6F7F9] hover:bg-[#edf0f4] active:scale-[0.98] transition-all rounded-2xl p-2.5 flex flex-col items-center text-center cursor-pointer"
+                className="bg-white border border-[#E5E4E0] hover:border-[#1A1A1A] transition-colors rounded-[2px] p-2.5 flex flex-col items-center text-center h-full cursor-pointer"
               >
                 {item.image ? (
-                  <div className="w-full h-[84px] rounded-xl overflow-hidden mb-2 bg-white">
+                  <div className="w-full aspect-[3/4] rounded-[2px] overflow-hidden mb-2 bg-[#F3F4F6] flex items-center justify-center">
                     <img
                       src={item.image}
                       alt={item.label}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover object-top"
+                      className="w-full h-full object-contain"
                     />
                   </div>
                 ) : item.swatchHex ? (
-                  <div className="w-full h-[76px] flex items-center justify-center mb-1.5">
+                  <div className="w-full h-[70px] bg-[#F2F1ED] flex items-center justify-center mb-2">
                     <div
-                      className="w-12 h-12 rounded-full border-2 border-white shadow-sm"
+                      className="w-9 h-9 rounded-full border border-[#E5E4E0] shadow-2xs"
                       style={{ backgroundColor: item.swatchHex }}
                     />
                   </div>
                 ) : item.sampleFrame ? (
-                  <div className="w-full h-[76px] bg-white rounded-xl p-2 flex items-center justify-center mb-2">
+                  <div className="w-full flex-1 min-h-[76px] bg-[#F2F1ED] rounded-[2px] p-1.5 flex items-center justify-center mb-2">
                     <EyewearVisual frame={item.sampleFrame} colorIndex={0} />
                   </div>
                 ) : null}
 
-                <span className="text-[12px] font-bold text-[#111827] leading-tight">
+                <span className="text-[11px] font-semibold text-[#1A1A1A] tracking-wide leading-tight">
                   {item.label}
                 </span>
                 {item.sublabel && (
-                  <span className="text-[10px] text-slate-500 mt-0.5">{item.sublabel}</span>
+                  <span className="text-[9.5px] text-[#6B6860] mt-0.5 leading-tight">
+                    {item.sublabel}
+                  </span>
                 )}
               </button>
             ))}

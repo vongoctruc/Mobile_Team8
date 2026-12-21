@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronLeft, Heart, Camera, SlidersHorizontal, ArrowUpDown } from 'lucide-react';
-import { CatalogFilter, FrameProduct, FrameShape, filterFrames } from '../data/frames';
+import { CatalogFilter, formatVnd, FrameProduct, FrameShape, filterFrames } from '../data/frames';
 import { EyewearVisual } from './EyewearVisual';
 
 interface CatalogScreenProps {
@@ -17,7 +17,15 @@ interface CatalogScreenProps {
 
 type SortOption = 'relevance' | 'price-asc' | 'price-desc';
 
-const QUICK_SHAPES: ('All' | FrameShape)[] = ['All', 'Square', 'Rectangle', 'Round', 'Cat-Eye', 'Oval', 'Aviator'];
+const QUICK_SHAPES: ('All' | FrameShape)[] = [
+  'All',
+  'Square',
+  'Rectangle',
+  'Round',
+  'Cat-Eye',
+  'Oval',
+  'Aviator',
+];
 
 export const CatalogScreen: React.FC<CatalogScreenProps> = ({
   frames,
@@ -32,7 +40,7 @@ export const CatalogScreen: React.FC<CatalogScreenProps> = ({
 }) => {
   const [sortBy, setSortBy] = useState<SortOption>('relevance');
   const [shapeOverride, setShapeOverride] = useState<'All' | FrameShape>(initialFilter.shape || 'All');
-  const [under25Only, setUnder25Only] = useState(false);
+  const [under25mOnly, setUnder25mOnly] = useState(false);
 
   const filteredFrames = useMemo(() => {
     const activeFilter: CatalogFilter = {
@@ -40,8 +48,8 @@ export const CatalogScreen: React.FC<CatalogScreenProps> = ({
       shape: shapeOverride === 'All' ? undefined : shapeOverride,
     };
     let result = filterFrames(frames, activeFilter);
-    if (under25Only) {
-      result = result.filter((f) => f.price < 25);
+    if (under25mOnly) {
+      result = result.filter((f) => f.price < 2500000);
     }
     if (sortBy === 'price-asc') {
       result = [...result].sort((a, b) => a.price - b.price);
@@ -49,60 +57,60 @@ export const CatalogScreen: React.FC<CatalogScreenProps> = ({
       result = [...result].sort((a, b) => b.price - a.price);
     }
     return result;
-  }, [frames, initialFilter, shapeOverride, under25Only, sortBy]);
+  }, [frames, initialFilter, shapeOverride, under25mOnly, sortBy]);
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 bg-white">
-      {/* Top Bar */}
-      <header className="px-3.5 py-2.5 border-b border-slate-200 flex items-center gap-2 shrink-0 bg-white">
+    <div className="flex-1 flex flex-col min-h-0 bg-[#F8F7F4]">
+      {/* Header */}
+      <div className="bg-white border-b border-[#E5E4E0] px-3.5 py-2.5 flex items-center gap-2.5 shrink-0">
         <button
           type="button"
           onClick={onBack}
-          className="flex items-center gap-0.5 text-[13px] font-bold text-[#111827] hover:text-[#B45309] py-1 pr-2 cursor-pointer"
+          className="flex items-center gap-0.5 text-[11.5px] font-semibold uppercase tracking-wider text-[#1A1A1A] py-1 pr-1.5 cursor-pointer shrink-0"
         >
-          <ChevronLeft className="w-4 h-4" /> Back
+          <ChevronLeft className="w-4 h-4" /> Lùi
         </button>
-        <div className="flex-1 min-w-0">
-          <h1 className="font-display text-[14px] font-extrabold text-[#111827] truncate">
+        <div className="flex-1 min-w-0 border-l border-[#E5E4E0] pl-2.5">
+          <h1 className="font-display text-[13.5px] font-semibold uppercase tracking-wide text-[#1A1A1A] truncate">
             {initialFilter.title}
           </h1>
-          <p className="text-[11px] text-slate-500 tabular-nums">
-            {filteredFrames.length} {filteredFrames.length === 1 ? 'result' : 'results'}
+          <p className="font-mono-nums text-[10.5px] text-[#6B6860]">
+            {filteredFrames.length} thiết kế
           </p>
         </div>
-      </header>
+      </div>
 
-      {/* Filter & Sort Controls */}
-      <div className="px-3.5 py-2.5 border-b border-slate-100 space-y-2 shrink-0 bg-white">
+      {/* Filters & Sorting */}
+      <div className="bg-white border-b border-[#E5E4E0] px-3.5 py-2.5 space-y-2 shrink-0">
         <div className="flex items-center justify-between gap-2">
           <button
             type="button"
-            onClick={() => setUnder25Only((v) => !v)}
-            className={`px-3 py-1.5 rounded-full text-[11.5px] font-bold flex items-center gap-1.5 border transition-colors cursor-pointer ${
-              under25Only
-                ? 'bg-[#FACC15] text-[#111827] border-[#EAB308]'
-                : 'bg-[#F6F7F9] text-[#111827] border-slate-200'
+            onClick={() => setUnder25mOnly((v) => !v)}
+            className={`px-2.5 py-1 rounded-[2px] text-[10.5px] font-semibold tracking-wider uppercase flex items-center gap-1 border transition-colors cursor-pointer ${
+              under25mOnly
+                ? 'bg-[#1A1A1A] text-white border-[#1A1A1A]'
+                : 'bg-[#F8F7F4] text-[#1A1A1A] border-[#E5E4E0]'
             }`}
           >
-            <SlidersHorizontal className="w-3.5 h-3.5" /> Under $25
+            <SlidersHorizontal className="w-3 h-3" /> Dưới 2.500.000₫
           </button>
 
-          <div className="flex items-center gap-1.5 bg-[#F6F7F9] border border-slate-200 rounded-full px-3 py-1">
-            <ArrowUpDown className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+          <div className="flex items-center gap-1 bg-[#F8F7F4] border border-[#E5E4E0] rounded-[2px] px-2 py-1">
+            <ArrowUpDown className="w-3 h-3 text-[#6B6860] shrink-0" />
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              aria-label="Sort products"
-              className="bg-transparent text-[11.5px] font-semibold text-[#111827] focus:outline-none cursor-pointer"
+              aria-label="Sắp xếp sản phẩm"
+              className="bg-transparent text-[11px] font-medium text-[#1A1A1A] focus:outline-none cursor-pointer"
             >
-              <option value="relevance">Sort: Relevance</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
+              <option value="relevance">Mặc định</option>
+              <option value="price-asc">Giá: Thấp → Cao</option>
+              <option value="price-desc">Giá: Cao → Thấp</option>
             </select>
           </div>
         </div>
 
-        {/* Shape Filter Chips */}
+        {/* Shape Tabs */}
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           {QUICK_SHAPES.map((s) => {
             const active = shapeOverride === s;
@@ -111,129 +119,128 @@ export const CatalogScreen: React.FC<CatalogScreenProps> = ({
                 key={s}
                 type="button"
                 onClick={() => setShapeOverride(s)}
-                className={`px-3 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`px-2.5 py-1 rounded-[2px] text-[10px] tracking-[0.06em] uppercase font-semibold border whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#111827] text-white'
-                    : 'bg-[#F6F7F9] text-slate-600 hover:bg-slate-200'
+                    ? 'bg-[#1A1A1A] text-white border-[#1A1A1A]'
+                    : 'bg-white text-[#6B6860] border-[#E5E4E0]'
                 }`}
               >
-                {s}
+                {s === 'All' ? 'Tất cả dáng' : s}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* 2-Column Product Grid */}
-      <div className="flex-1 overflow-y-auto no-scrollbar p-3.5">
+      {/* Scrollable 2-Column Mobile Product Grid */}
+      <div className="flex-1 overflow-y-auto no-scrollbar px-3.5 py-3.5">
         {filteredFrames.length === 0 ? (
-          <div className="py-16 text-center px-4">
-            <p className="text-[15px] font-bold text-[#111827]">No matching frames found</p>
-            <p className="text-[12.5px] text-slate-500 mt-1">
-              Try clearing your shape or price filter to explore more styles.
+          <div className="py-12 text-center px-4 bg-white border border-[#E5E4E0] rounded-[2px]">
+            <p className="text-[14px] font-semibold text-[#1A1A1A]">
+              Không tìm thấy mẫu gọng phù hợp
+            </p>
+            <p className="text-[12px] text-[#6B6860] mt-1">
+              Thử bỏ chọn một bộ lọc dáng kính hoặc khoảng giá để xem thêm thiết kế.
             </p>
             <button
               type="button"
               onClick={() => {
                 setShapeOverride('All');
-                setUnder25Only(false);
+                setUnder25mOnly(false);
               }}
-              className="mt-4 px-5 py-2 rounded-full bg-[#111827] text-white text-[12px] font-bold cursor-pointer"
+              className="mt-4 px-5 py-2 rounded-[2px] bg-[#1A1A1A] text-white text-[11px] font-semibold uppercase tracking-wider cursor-pointer"
             >
-              Reset Filters
+              Đặt lại bộ lọc
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-3 pb-4">
+          <div className="grid grid-cols-2 gap-2.5 pb-4">
             {filteredFrames.map((frame) => {
               const cIdx = selectedColors[frame.id] || 0;
               const isFav = favorites.includes(frame.id);
               return (
                 <article
                   key={frame.id}
-                  className="bg-[#F6F7F9] rounded-2xl p-2.5 flex flex-col justify-between"
+                  className="bg-white border border-[#E5E4E0] rounded-[2px] flex flex-col justify-between"
                 >
                   <div>
-                    {/* Top Row: Label + Heart */}
-                    <div className="flex items-center justify-between min-h-[22px] mb-1">
-                      <span className="text-[10px] font-bold text-[#B45309] truncate">
-                        {frame.badge || frame.size}
+                    <div className="relative bg-[#F2F1ED] aspect-[4/3] px-2.5 pt-6 pb-4 flex items-center justify-center overflow-hidden">
+                      <span className="absolute top-2 left-2 z-10 text-[8.5px] tracking-[0.12em] uppercase font-semibold text-[#6B6860] pointer-events-none">
+                        {frame.series}
                       </span>
+
                       <button
                         type="button"
                         onClick={() => onToggleFavorite(frame.id)}
-                        aria-label={`Favorite ${frame.name}`}
-                        className="p-1 -mr-1 rounded-full hover:bg-white/80 cursor-pointer"
+                        aria-label={`Lưu ${frame.name}`}
+                        className="absolute top-1.5 right-1.5 z-10 p-1 text-[#6B6860] cursor-pointer"
                       >
                         <Heart
-                          className={`w-4 h-4 ${
-                            isFav ? 'fill-rose-500 text-rose-500' : 'text-slate-400'
+                          className={`w-3.5 h-3.5 stroke-[1.7] ${
+                            isFav ? 'fill-[#1A1A1A] text-[#1A1A1A]' : ''
                           }`}
                         />
                       </button>
-                    </div>
 
-                    {/* Frame Visual + Try On Action */}
-                    <div className="relative bg-white rounded-xl h-[92px] p-2 flex items-center justify-center">
                       <button
                         type="button"
                         onClick={() => onOpenProduct(frame.id)}
-                        className="w-full h-full flex items-center justify-center cursor-pointer"
+                        className="w-full h-full flex items-center justify-center cursor-pointer mix-blend-multiply"
                       >
                         <EyewearVisual frame={frame} colorIndex={cIdx} />
                       </button>
+
                       <button
                         type="button"
                         onClick={() => onOpenTryOn(frame.id)}
-                        className="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded-full bg-white/95 border border-slate-200 text-[10px] font-bold text-[#111827] flex items-center gap-1 shadow-xs hover:bg-[#FEF9C3] hover:border-[#EAB308] cursor-pointer"
+                        className="absolute bottom-1.5 right-1.5 z-10 px-1.5 py-0.5 rounded-[2px] bg-white/95 border border-[#E5E4E0] text-[9px] font-semibold tracking-wider uppercase text-[#1A1A1A] flex items-center gap-1 cursor-pointer"
                       >
-                        <Camera className="w-2.5 h-2.5" /> Try on
+                        <Camera className="w-2.5 h-2.5" /> AR
                       </button>
                     </div>
 
-                    {/* Name & Price */}
-                    <button
-                      type="button"
-                      onClick={() => onOpenProduct(frame.id)}
-                      className="mt-2 w-full text-left cursor-pointer"
-                    >
-                      <h3 className="text-[12.5px] font-bold text-[#111827] leading-tight truncate">
-                        {frame.name}
-                      </h3>
-                      <div className="flex items-baseline gap-1.5 mt-0.5">
-                        <span className="text-[13px] font-extrabold text-[#111827] tabular-nums">
-                          ${frame.price.toFixed(2)}
-                        </span>
-                        {frame.originalPrice && (
-                          <span className="text-[11px] text-slate-400 line-through tabular-nums">
-                            ${frame.originalPrice.toFixed(2)}
-                          </span>
-                        )}
-                      </div>
-                    </button>
-
-                    {/* Green Delivery Estimate */}
-                    <p className="text-[10.5px] font-semibold text-[#15803D] mt-1 leading-tight">
-                      Get it as early as {frame.deliveryDate}
-                    </p>
-                  </div>
-
-                  {/* Color Swatch Dots */}
-                  <div className="flex items-center gap-1.5 mt-2.5">
-                    {frame.colors.map((c, idx) => (
+                    <div className="p-2.5">
                       <button
-                        key={c.name}
                         type="button"
-                        onClick={() => onSelectColor(frame.id, idx)}
-                        aria-label={`Select ${c.name}`}
-                        className={`w-4 h-4 rounded-full border transition-transform cursor-pointer ${
-                          cIdx === idx
-                            ? 'ring-2 ring-offset-1 ring-[#EAB308] border-white scale-105'
-                            : 'border-slate-300'
-                        }`}
-                        style={{ backgroundColor: c.hex }}
-                      />
-                    ))}
+                        onClick={() => onOpenProduct(frame.id)}
+                        className="w-full text-left cursor-pointer"
+                      >
+                        <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.03em] text-[#1A1A1A] truncate">
+                          {frame.name}
+                        </h3>
+                        <div className="flex items-baseline gap-1.5 mt-0.5">
+                          <span className="font-mono-nums text-[11.5px] font-semibold text-[#1A1A1A]">
+                            {formatVnd(frame.price)}
+                          </span>
+                          {frame.originalPrice && (
+                            <span className="font-mono-nums text-[10px] text-[#8C887F] line-through">
+                              {formatVnd(frame.originalPrice)}
+                            </span>
+                          )}
+                        </div>
+                      </button>
+
+                      <p className="text-[10px] font-medium text-[#4A5240] mt-0.5">
+                        Giao {frame.deliveryDate}
+                      </p>
+
+                      <div className="flex items-center gap-1.5 mt-2">
+                        {frame.colors.map((c, idx) => (
+                          <button
+                            key={c.name}
+                            type="button"
+                            onClick={() => onSelectColor(frame.id, idx)}
+                            aria-label={`Chọn màu ${c.name}`}
+                            className={`w-3 h-3 rounded-full border transition-transform cursor-pointer ${
+                              cIdx === idx
+                                ? 'ring-1 ring-offset-1 ring-[#1A1A1A] border-white scale-110'
+                                : 'border-[#D1CFC9]'
+                            }`}
+                            style={{ backgroundColor: c.hex }}
+                          />
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </article>
               );
